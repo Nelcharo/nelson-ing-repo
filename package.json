@@ -1,20 +1,27 @@
 {
   "name": "to-do-api",
   "version": "1.0.0",
+  "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev:api": "node index.js",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
+    "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.12.3"
+    "mongoose": "^9.12.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "description": ""
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
 }

@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:5000/api/todos/:6b0abe5fe7632bbea90efce9
+method: PUT
+pathVariables:
+  6b0abe5fe7632bbea90efce9: ""
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"tache initial\",\r
+
+    \    \"completed\": \"true\" \r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDM1OGY4ZDYxZGQzNGNjZTZhYmM5OCIsImlhdCI6MTc5NTg2NTg2OSwiZXhwIjoxNzk1OTUyMjY5fQ.QWARm-A5AAGHlQbSX4M3WyFs3MK3RyDlRyjs1HikTsA
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 1000

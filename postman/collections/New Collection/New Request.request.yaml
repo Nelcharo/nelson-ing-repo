@@ -1,4 +1,14 @@
 $kind: http-request
-url: ""
-method: GET
+name: New Request
+url: 'http://localhost:5000/api/auth/login'
+method: POST
 order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "test@test.com",
+      "password": "test123"
+    }

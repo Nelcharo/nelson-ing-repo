@@ -1,25 +1,59 @@
-const Todo = require ("../models/Todo");
-exports . getTodos = async (req , res ) => {
-const todos = await Todo. find ({ userId : req . userId });
-res . json ( todos );};
-exports . createTodo = async (req , res ) => {
-const { title } = req.body;
-const todo = new Todo({ title , userId : req . userId });
-await todo . save ();
-res . status (201). json ( todo );};
-exports . updateTodo = async (req , res ) => {
-try {
-const { id } = req.params;
-const todo = await Todo. findByIdAndUpdate(id ,
-req . body , { new: true });
-if (! todo ) {
-return res . status (404). json (
-{message :" Tache non trouvee "});}
-res . json ({ message : "Tache mise a jour avec success " , todo });
-} catch ( error ) {
-res . status (500). json ({ message : "Erreur serveur" });}};
-exports . deleteTodo = async (req , res ) => {
-await Todo. findOneAndDelete ({ _id : req . params . id ,
-userId : req . userId });
-res . json ({ message : "Tache supprimee" });
+const Todo = require("../models/Todo");
+
+exports.getTodos = async (req, res) => {
+  try {
+    const todos = await Todo.find({ userId: req.userId }).sort({ _id: -1 });
+    res.json(todos);
+  } catch (error) {
+    res.status(500).json({ message: "Erreur serveur" });
+  }
+};
+
+exports.createTodo = async (req, res) => {
+  const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
+  if (!title) return res.status(400).json({ message: "Le titre de la tâche est obligatoire." });
+
+  try {
+    const todo = await Todo.create({ title, userId: req.userId });
+    res.status(201).json(todo);
+  } catch (error) {
+    res.status(500).json({ message: "Impossible de créer la tâche." });
+  }
+};
+
+exports.updateTodo = async (req, res) => {
+  const updates = {};
+  if (typeof req.body.title === "string") {
+    const title = req.body.title.trim();
+    if (!title) return res.status(400).json({ message: "Le titre ne peut pas être vide." });
+    updates.title = title;
+  }
+  if (typeof req.body.completed === "boolean") updates.completed = req.body.completed;
+  if (Object.keys(updates).length === 0) {
+    return res.status(400).json({ message: "Aucun champ valide à modifier." });
+  }
+
+  try {
+    const todo = await Todo.findOneAndUpdate(
+      { _id: req.params.id, userId: req.userId },
+      { $set: updates },
+      { new: true, runValidators: true },
+    );
+    if (!todo) return res.status(404).json({ message: "Tâche non trouvée." });
+    res.json({ message: "Tâche mise à jour avec succès.", todo });
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Identifiant de tâche invalide." });
+    res.status(500).json({ message: "Erreur serveur" });
+  }
+};
+
+exports.deleteTodo = async (req, res) => {
+  try {
+    const todo = await Todo.findOneAndDelete({ _id: req.params.id, userId: req.userId });
+    if (!todo) return res.status(404).json({ message: "Tâche non trouvée." });
+    res.json({ message: "Tâche supprimée." });
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Identifiant de tâche invalide." });
+    res.status(500).json({ message: "Erreur serveur" });
+  }
 };

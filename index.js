@@ -15,3 +15,11 @@ app.use("/api/auth", authRoutes);
 const PORT = process .env.PORT || 5000;
 app . listen (PORT, () =>
 console . log (" Serveur demarre sur le port " , PORT));
+
+// login without render: http://localhost:5000/api/auth/login
+// cree tache: http://localhost:5000/api/todos
+//https://nelson-ing-repo.onrender.com/api/auth/login
+//74.220.48.0/24
+//74.220.56.0/24
+//commande frontend: npm.cmd run dev
+//address frontend: http://localhost:5173
