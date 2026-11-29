@@ -57,5 +57,7 @@ export default function App() {
   );
 }
 
-git commit -m "Fix frontend build"
+
+
+git commit -m "Remove Git commands from App"
 git push origin main
