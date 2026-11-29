@@ -57,6 +57,5 @@ export default function App() {
   );
 }
 
-git add package.json package-lock.json index.html vite.config.js src/App.jsx src/index.js src/styles.css src/services/api.js src/components/login.jsx src/components/Dashboard.jsx public/quest-background.mp4 routes/todoRoutes.js controllers/todoController
-git commit -m "Prepare frontend deployment"
+git commit -m "Fix frontend build"
 git push origin main
