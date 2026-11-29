@@ -1,0 +1,21 @@
+.login-panel, .register-panel { width: 100%; max-width: 100%; }
+.auth-form label { min-width: 0; }
+.auth-form input { min-width: 0; max-width: 100%; }
+.auth-panel h1 { position: relative; margin: 0; color: #fff; text-align: center; font-size: clamp(27px, 6vw, 34px); line-height: 1.25; font-weight: 700; letter-spacing: -.04em; }
+.login-panel .submit-button, .register-panel .submit-button { width: 100%; }
+.register-panel .panel-emblem { border-radius: 12px; }
+.register-wrap { --auth-accent: #76509c; }
+.theme-light .register-panel { border-color: rgba(67, 43, 91, .25); background: linear-gradient(145deg, rgba(250, 247, 255, .91), rgba(242, 234, 251, .86)); box-shadow: 0 24px 80px rgba(34, 20, 49, .2), inset 0 1px rgba(255,255,255,.75); }
+.theme-light .register-panel h1, .theme-light .register-panel .auth-form label { color: #2b1b3b; }
+.theme-light .register-panel .panel-subtitle, .theme-light .register-panel .auth-alternate { color: rgba(47, 33, 61, .72); }
+.theme-light .register-panel .auth-alternate button { color: #70439e; }
+.theme-light .register-panel .secure-note { color: rgba(47, 33, 61, .6); }
+.theme-light .register-panel .auth-form input { border-color: rgba(67, 43, 91, .24); background: rgba(255,255,255,.72); color: #24172f; }
+.theme-light .register-panel .auth-form input::placeholder { color: rgba(47, 33, 61, .48); }
+@media (max-width: 520px) {
+  .auth-panel { padding: 22px 18px 21px; border-radius: 11px; }
+  .panel-emblem { margin-top: 9px; }
+  .auth-form { gap: 12px; }
+  .auth-form input { height: 46px; }
+  .secure-note { flex-wrap: wrap; line-height: 1.5; }
+}

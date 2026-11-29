@@ -14,8 +14,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root {overflow: hidden; min-width: 320px; min-height: 100%; margin: 0; }
-body { min-height: 100vh; }
+html, body, #root { overflow-x: hidden; min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100svh; }
 button, input { font: inherit; }
 button { color: inherit; }
 
@@ -152,6 +152,14 @@ button { color: inherit; }
 
 /* Workspace sidebar, task progress and theme variants. */
 .dashboard-shell { display: grid; width: min(100%, 1180px); min-width: 0; grid-template-columns: 218px minmax(0, 1fr); align-items: start; gap: clamp(18px, 3vw, 34px); }
+.dashboard-stage { display: block; width: 100%; padding: 14px 0 30px; }
+.dashboard-shell { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.dashboard-shell.menu-open { grid-template-columns: 232px minmax(0, 1fr); }
+.dashboard-shell .dashboard-navbar { grid-column: 1 / -1; }
+.dashboard-shell .dashboard-sidebar { display: none; }
+.dashboard-shell.menu-open .dashboard-sidebar { display: flex; position: static; min-height: 0; padding: 15px 12px; }
+.dashboard-shell.menu-open .dashboard-main { grid-column: 2; }
+.dashboard-shell:not(.menu-open) .dashboard-main { grid-column: 1 / -1; }
 .dashboard-sidebar { position: sticky; top: 18px; display: flex; min-width: 0; min-height: 570px; flex-direction: column; padding: 20px 14px 13px; border: 1px solid rgba(222, 204, 248, .24); border-radius: 13px; background: rgba(13, 9, 23, .68); box-shadow: 0 18px 55px rgba(0,0,0,.25); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
 .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 5px 23px; border-bottom: 1px solid rgba(221, 204, 246, .12); }
 .sidebar-brand .brand-mark { width: 29px; height: 29px; flex: 0 0 auto; }
@@ -253,17 +261,10 @@ button { color: inherit; }
   .edit-task-form input { flex-basis: 100%; }
 }
 @media (max-width: 900px) {
-  .dashboard-shell { grid-template-columns: 1fr; gap: 14px; }
-  .dashboard-sidebar { position: static; min-height: 0; padding: 12px; }
-  .sidebar-brand, .sidebar-label { display: none; }
-  .sidebar-nav { display: flex; gap: 5px; overflow-x: auto; }
-  .sidebar-nav button { min-width: max-content; padding: 9px 10px; }
-  .sidebar-theme { display: flex; align-items: center; gap: 9px; margin: 11px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(221, 204, 246, .12); }
-  .sidebar-theme select { width: auto; min-width: 145px; }
-  .sidebar-account { display: none; }
-  .dashboard-main { padding-top: 4px; }
-  .mobile-signout { display: inline-flex; align-items: center; justify-content: center; padding: 9px 12px; border: 1px solid rgba(220, 205, 244, .28); border-radius: 999px; background: rgba(15, 10, 26, .5); color: inherit; font-size: 9px; cursor: pointer; }
-  .theme-light .mobile-signout { border-color: rgba(67, 43, 91, .24); background: rgba(255,255,255,.62); color: #30203d; }
+  .dashboard-shell, .dashboard-shell.menu-open { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dashboard-shell.menu-open .dashboard-sidebar { grid-column: 1; }
+  .dashboard-shell.menu-open .dashboard-main { grid-column: 1; }
+  .dashboard-main { padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

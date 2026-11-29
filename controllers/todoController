@@ -28,7 +28,16 @@ exports.updateTodo = async (req, res) => {
     if (!title) return res.status(400).json({ message: "Le titre ne peut pas être vide." });
     updates.title = title;
   }
-  if (typeof req.body.completed === "boolean") updates.completed = req.body.completed;
+  if (typeof req.body.status === "string") {
+    if (!["todo", "in_progress", "completed"].includes(req.body.status)) {
+      return res.status(400).json({ message: "Statut de tâche invalide." });
+    }
+    updates.status = req.body.status;
+    updates.completed = req.body.status === "completed";
+  } else if (typeof req.body.completed === "boolean") {
+    updates.completed = req.body.completed;
+    updates.status = req.body.completed ? "completed" : "todo";
+  }
   if (Object.keys(updates).length === 0) {
     return res.status(400).json({ message: "Aucun champ valide à modifier." });
   }

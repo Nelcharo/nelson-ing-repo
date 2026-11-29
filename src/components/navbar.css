@@ -1,0 +1,35 @@
+.dashboard-navbar { display: flex; min-width: 0; min-height: 68px; align-items: center; gap: 14px; padding: 9px 14px; border: 1px solid rgba(222, 204, 248, .22); border-radius: 13px; background: rgba(11, 8, 19, .76); box-shadow: 0 14px 45px rgba(0,0,0,.22); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.navbar-brand { display: inline-flex; min-width: 0; align-items: center; gap: 9px; color: #f7f2ff; text-decoration: none; font: 500 10px 'DM Mono', monospace; letter-spacing: .14em; }
+.navbar-brand-mark { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(207, 173, 255, .5); border-radius: 10px; color: #d8bcff; box-shadow: 0 0 17px rgba(169,117,237,.16); font-size: 16px; }
+.hamburger-button { display: flex; width: 39px; height: 39px; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid rgba(220,205,244,.2); border-radius: 10px; background: rgba(255,255,255,.035); cursor: pointer; }
+.hamburger-button span { display: block; width: 16px; height: 2px; border-radius: 4px; background: #eadcff; transition: transform .2s, opacity .2s; }
+.hamburger-button.is-open span:first-child { transform: translateY(7px) rotate(45deg); }
+.hamburger-button.is-open span:nth-child(2) { opacity: 0; }
+.hamburger-button.is-open span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.navbar-account { display: flex; min-width: 0; align-items: center; gap: 12px; margin-left: auto; }
+.navbar-greeting { display: grid; min-width: 0; gap: 2px; text-align: right; }
+.navbar-greeting span { color: rgba(229,218,242,.6); font-size: 9px; }
+.navbar-greeting strong { overflow: hidden; max-width: min(30vw, 220px); color: #f6efff; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-file-input { display: none; }
+.profile-photo-button { position: relative; display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; overflow: visible; padding: 0; border: 1px solid rgba(207,173,255,.54); border-radius: 50%; background: linear-gradient(145deg,#49315f,#1e1729); color: #f4eaff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.profile-photo-button img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.profile-photo-button i { position: absolute; right: -3px; bottom: -3px; display: grid; width: 17px; height: 17px; place-items: center; border: 1px solid rgba(11,8,19,.9); border-radius: 50%; background: #9363c5; color: #fff; font: normal 12px Manrope,sans-serif; }
+.navbar-signout { min-height: 36px; padding: 0 12px; border: 1px solid rgba(220,205,244,.22); border-radius: 9px; background: rgba(255,255,255,.04); color: rgba(245,237,255,.85); font-size: 10px; cursor: pointer; }
+.navbar-signout:hover, .hamburger-button:hover { border-color: rgba(207,173,255,.6); background: rgba(143,91,203,.15); }
+.theme-light .dashboard-navbar { border-color: rgba(67,43,91,.18); background: rgba(250,247,255,.88); }
+.theme-light .navbar-brand, .theme-light .navbar-greeting strong { color: #2b1b3b; }
+.theme-light .navbar-greeting span { color: rgba(47,33,61,.62); }
+.theme-light .navbar-brand-mark, .theme-light .hamburger-button { border-color: rgba(67,43,91,.24); color: #70439e; }
+.theme-light .hamburger-button span { background: #70439e; }
+.theme-light .navbar-signout { border-color: rgba(67,43,91,.2); background: rgba(255,255,255,.65); color: #3d2850; }
+@media (max-width: 520px) {
+  .dashboard-navbar { min-height: 60px; gap: 8px; padding: 7px 8px; border-radius: 10px; }
+  .hamburger-button { width: 35px; height: 35px; }
+  .navbar-brand { gap: 6px; font-size: 8px; letter-spacing: .08em; }
+  .navbar-brand-mark { width: 28px; height: 28px; border-radius: 8px; }
+  .navbar-account { gap: 7px; }
+  .navbar-greeting span { font-size: 8px; }
+  .navbar-greeting strong { max-width: 25vw; font-size: 10px; }
+  .profile-photo-button { width: 35px; height: 35px; font-size: 12px; }
+  .navbar-signout { min-height: 32px; padding: 0 7px; font-size: 8px; }
+}

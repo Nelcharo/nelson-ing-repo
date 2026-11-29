@@ -24,6 +24,6 @@ const token = jwt . sign ({ id : user . _id }, process .env.
 JWT_SECRET, {
 expiresIn : "1d"
 });
-res . json ({ message : "Connexion reussie ", token });
+res . json ({ message : "Connexion reussie ", token, name: user.name });
 } catch ( err ) {
 res . status (500). json ({ error : "Erreur serveur" });}};
