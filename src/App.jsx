@@ -56,8 +56,3 @@ export default function App() {
     </main>
   );
 }
-
-
-
-git commit -m "Remove Git commands from App"
-git push origin main
